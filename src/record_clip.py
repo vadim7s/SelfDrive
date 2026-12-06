@@ -30,6 +30,8 @@ import config as C
 import carla_server as srv
 from train import latest_checkpoint, latest_run, vecnorm_for
 
+# pretrained teacher shipped with the repo: used when you have not trained your own yet
+PRETRAINED = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", "teacher_v5", "final_model.zip")
 CLIPS_DIR = os.path.join(C.DATA_ROOT, "milestone_clips")
 FPS = round(1.0 / C.FIXED_DELTA)                 # 20: one video frame per simulation frame
 RED_KEEP = int(0.5 * FPS)                        # route clips: keep the first 0.5 s of a red-light wait, cut the rest
@@ -206,7 +208,8 @@ def main():
 
     if training_active():
         raise SystemExit("training is running (fresh heartbeat) - record after it finishes")
-    model_path = args.student or args.model or latest_checkpoint(latest_run())
+    run = latest_run()
+    model_path = args.student or args.model or (latest_checkpoint(run) if run else None) or PRETRAINED
     label = args.label or os.path.basename(os.path.dirname(model_path))
     os.makedirs(CLIPS_DIR, exist_ok=True)
     out = args.out or os.path.join(CLIPS_DIR, f"{time.strftime('%Y%m%d_%H%M')}_{slug(label)}.mp4")

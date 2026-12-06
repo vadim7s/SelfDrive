@@ -68,6 +68,7 @@ Design notes, experiments and the reasoning behind each step are in [docs/design
 src/       all Python code (run scripts from here; settings in src/config.py)
 scripts/   the PowerShell recipes we actually ran (data collection, DAgger, training, tests)
 docs/      design notes
+models/    pretrained teacher (teacher v5, PPO) so you can see it drive without training
 data/      datasets, trained models, clips (git-ignored; created on first run)
 ```
 
@@ -109,6 +110,16 @@ scripts\start_carla.bat
 cd src
 python smoke_test.py
 ```
+
+See it drive without training anything: a pretrained teacher ships in `models/teacher_v5/`, and `record_clip.py`
+uses it when you have no trained model of your own yet (CARLA must be installed at `CARLA_ROOT`; the script starts it):
+
+```
+cd src
+python record_clip.py --town Town03
+```
+
+The 30-second clip lands in `data\milestone_clips\`.
 
 Typical order: train the teacher (`scripts/teacher_traffic.ps1`), collect data (`scripts/phaseC.ps1`), build the
 map cache (`python bev_dataset.py ..\data\vision_data_v2`), train the student (K5 recipe: `scripts/phaseD_route2.ps1`, or

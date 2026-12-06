@@ -13,3 +13,5 @@ __pycache__/
 *.pyc
 .vscode/
 .idea/
+# pretrained teacher shipped with the repo (small: ~1.8 MB)
+!models/teacher_v5/final_model.zip
