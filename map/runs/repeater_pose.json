@@ -1,0 +1,98 @@
+{
+ "left_repeater": {
+  "near": {
+   "yaw_deg": 173.0,
+   "pitch_down_deg": -2.8,
+   "roll_deg": 0.4,
+   "cam_xyz_m": [
+    2.6,
+    2.17,
+    0.66
+   ],
+   "board_dist_m": 2.72
+  },
+  "far": {
+   "yaw_deg": 154.6,
+   "pitch_down_deg": 4.0,
+   "roll_deg": -2.0,
+   "cam_xyz_m": [
+    2.34,
+    1.51,
+    1.29
+   ],
+   "board_dist_m": 4.96
+  },
+  "joint": {
+   "yaw_deg": 150.5,
+   "pitch_down_deg": -1.8,
+   "roll_deg": 0.5,
+   "cam_xyz_m": [
+    2.49,
+    1.14,
+    0.715
+   ],
+   "resid_m": [
+    0.08,
+    0.0,
+    0.02,
+    0.03,
+    0.02,
+    0.0,
+    0.08,
+    0.0,
+    0.04,
+    0.22,
+    0.02,
+    0.01
+   ]
+  }
+ },
+ "right_repeater": {
+  "near": {
+   "yaw_deg": -174.4,
+   "pitch_down_deg": -2.1,
+   "roll_deg": -3.1,
+   "cam_xyz_m": [
+    2.7,
+    -2.19,
+    0.64
+   ],
+   "board_dist_m": 2.78
+  },
+  "far": {
+   "yaw_deg": -164.3,
+   "pitch_down_deg": 4.2,
+   "roll_deg": 0.2,
+   "cam_xyz_m": [
+    2.43,
+    -2.5,
+    1.23
+   ],
+   "board_dist_m": 5.1
+  },
+  "joint": {
+   "yaw_deg": 215.1,
+   "pitch_down_deg": -0.7,
+   "roll_deg": -2.6,
+   "cam_xyz_m": [
+    2.53,
+    -0.8,
+    0.715
+   ],
+   "resid_m": [
+    0.04,
+    0.0,
+    0.0,
+    0.05,
+    0.01,
+    0.0,
+    0.04,
+    0.0,
+    0.02,
+    0.2,
+    0.02,
+    0.01
+   ]
+  }
+ }
+}

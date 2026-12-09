@@ -1,0 +1,53 @@
+{
+ "frame": "rear axle centre on the ground, x forward, y left, z up (m); yaw 180 = straight back; pitch_down > 0 = down",
+ "front": {
+  "xyz_m": [
+   2.0,
+   0.0,
+   1.56
+  ],
+  "yaw_deg": 0.0,
+  "pitch_down_deg": 2.0,
+  "roll_deg": 0.0,
+  "how": "earlier road fit (seg_phaseA\\tesla_PRIVATE\\tesla_cam_fit.json: lane lines + 3.3 m lane)"
+ },
+ "back": {
+  "xyz_m": [
+   -0.97,
+   0.0,
+   0.89
+  ],
+  "yaw_deg": 180.0,
+  "pitch_down_deg": 30.6,
+  "roll_deg": 1.0,
+  "how": "angles from the upright board 1 m behind the bumper (angles do not depend on square size); x from body geometry (bumper ~1.0 m behind the rear axle)"
+ },
+ "left_repeater": {
+  "xyz_m": [
+   2.51,
+   0.95,
+   0.715
+  ],
+  "yaw_deg": 150.5,
+  "pitch_down_deg": -1.8,
+  "roll_deg": 0.5,
+  "how": "upright boards beside the car (joint solve), mount y from body geometry"
+ },
+ "right_repeater": {
+  "xyz_m": [
+   2.51,
+   -0.95,
+   0.715
+  ],
+  "yaw_deg": 215.1,
+  "pitch_down_deg": -0.7,
+  "roll_deg": -2.6,
+  "how": "mirror of the left procedure"
+ },
+ "assumptions": [
+  "board squares ASSUMED 40 mm (calib_config.py). Evidence: repeater mounts then fit 2.49/2.53 m ahead of the rear axle (body geometry ~2.55) and the back board reads 1.28 m vs 1.27 m measured. Optional later: measure a square, edit calib_config.py, re-run cam_extrinsics.py + build_rig.py",
+  "mount sideways positions and the back camera's fore-aft position from Model 3 body geometry; heights measured",
+  "back lens: board covered the middle band only; the 4-number fisheye model extrapolates the edges",
+  "front camera from the earlier road fit"
+ ]
+}

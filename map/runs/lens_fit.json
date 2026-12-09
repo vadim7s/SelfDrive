@@ -1,0 +1,73 @@
+{
+ "back": {
+  "model": "rational",
+  "rms_px": 0.185,
+  "fx": 502.3,
+  "fy": 502.3,
+  "cx": 635.3,
+  "cy": 469.3,
+  "dist": [
+   0.2605,
+   0.0197,
+   0.0,
+   0.0,
+   0.0048,
+   0.622,
+   0.0289,
+   0.0159,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hfov_pinhole_deg": 103.7,
+  "views": 58
+ },
+ "left_repeater": {
+  "model": "pinhole+radial",
+  "rms_px": 0.324,
+  "fx": 1069.3,
+  "fy": 1069.3,
+  "cx": 640.3,
+  "cy": 457.9,
+  "dist": [
+   -0.437,
+   0.1582,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hfov_pinhole_deg": 61.8,
+  "views": 59
+ },
+ "right_repeater": {
+  "model": "pinhole+radial",
+  "rms_px": 0.136,
+  "fx": 1112.8,
+  "fy": 1112.8,
+  "cx": 650.0,
+  "cy": 484.4,
+  "dist": [
+   -0.5391,
+   0.2851,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hfov_pinhole_deg": 59.8,
+  "views": 27
+ },
+ "back_fisheye": {
+  "model": "equidistant r=f*th*(1+k1*th^2)",
+  "f": 502.8,
+  "cx": 634.1,
+  "cy": 460.9,
+  "k1": -0.0313,
+  "hfov_deg": 154.7,
+  "dfov_deg": 202.0,
+  "views": 66,
+  "note": "board covered the middle band only; corners extrapolated by this 4-number model"
+ }
+}

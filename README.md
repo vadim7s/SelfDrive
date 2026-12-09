@@ -62,9 +62,44 @@ Honest weak spot: on straights it still weaves a little. One clip is not proof; 
 
 Design notes, experiments and the reasoning behind each step are in [docs/design_notes.md](docs/design_notes.md).
 
+## World map: camera lines + satnav, snapped together (video 2)
+
+`map/` builds the map shown in the second video from the 4 car cameras: road edges and lane paint seen many times
+win a vote, other cars and pedestrians are tracked over time, and the satnav road map (CARLA's road file) is snapped
+on to carry the lanes further ahead than the camera can see.
+
+Try it without CARLA: one recorded Town03 roundabout drive ships in `map/runs/worldmap_sim/` (no GPU needed,
+ffmpeg must be on PATH):
+
+```
+cd map
+set TOWN=Town03
+set FILM_REACH=75
+set GHOST=0
+set HILITE=0,30
+python film2.py rb_town3_1 still
+python film2.py rb_town3_1 noscore
+```
+
+`still` writes 4 pictures, `noscore` the full film (`map\runs\worldmap_sim\map2_rb_town3_1.mp4`, a few minutes).
+`HILITE` shades what the camera drew (blue) and what came from the local map (orange); leave it out for the plain map.
+`GHOST=1` (the default) also draws the true map thin in amber, to check ours against it.
+
+Record your own drive (needs CARLA; the script starts and stops it):
+
+```
+cd map
+python freeway_rec.py my_drive 25 turns 14
+python film2.py my_drive
+```
+
+Modes: `freeway` (100 km/h), `town` (straight through junctions), `turns` (junctions with turns); the last number is
+how many other cars drive around you. Without `noscore` the film also prints scores against CARLA's true map.
+
 ## Layout
 
 ```
+map/       the world map from video 2 (camera + satnav), with one sample drive
 src/       all Python code (run scripts from here; settings in src/config.py)
 scripts/   the PowerShell recipes we actually ran (data collection, DAgger, training, tests)
 docs/      design notes
@@ -135,6 +170,8 @@ change those to your own.
   **non-commercial**.
 - **Sim-to-real honesty.** The segmenter learned from real street photos, not from the simulator. The driving
   policy is trained on CARLA data only. On real footage the student *predicts* steering; it does not drive a car.
+- **Car model.** The Model 3 line drawing (`map/assets/model3_3d/model3_lines.npz`) is made from "Tesla Model 3" by
+  itsvipergfx (Sketchfab), licensed CC BY 4.0.
 - **No real-world data is included.** Dashcam clips and telemetry stay private.
 
 ## Licence

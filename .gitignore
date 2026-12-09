@@ -15,3 +15,10 @@ __pycache__/
 .idea/
 # pretrained teacher shipped with the repo (small: ~1.8 MB)
 !models/teacher_v5/final_model.zip
+# world map (video 2): rig calibration, town road files, the car drawing and one sample drive (~12 MB)
+!map/runs/**/*.npz
+!map/runs/*.npz
+!map/runs/video/rb_town3_1_front.mp4
+!map/assets/model3_3d/model3_lines.npz
+map/runs/worldmap_sim/map2_*
+map/runs/real_maps/
